@@ -9,6 +9,7 @@ from scipy.interpolate import LinearNDInterpolator
 import geopandas as gpd
 import ezdxf
 import time
+from utils.procesar_superficie import procesar_superficie_con_contornos
 
 def cargar_mapa_calor(filepath):
     df = pd.read_excel(filepath, engine="openpyxl")
@@ -214,3 +215,11 @@ if __name__ == "__main__":
     gdf = agrupar_contornos(gdf)
     gdf = filtrar_contornos_significativos(gdf, df)
     exportar_resultados(gdf, df, x, y, z, triang, interp_terreno)
+
+from utils.procesar_superficie import procesar_superficie_con_contornos
+
+procesar_superficie_con_contornos(
+    path_poligonos="contornos_elevados.dxf",
+    path_superficie="superficie.dxf",
+    output_csv="superficie_recortada.csv"
+)
